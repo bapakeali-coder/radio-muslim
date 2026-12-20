@@ -183,17 +183,27 @@ function playRadio() {
   return;
  }
 
- if (selectedStation !== "Radio Tarbiyah Sunnah") {
+ const streams = {
+  "Radio Tarbiyah Sunnah": "https://stream.rcast.net/230559",
+  "Radio Al-Iman": "https://radioislamindonesia.com/aliman.mp3"
+ };
+
+ const streamUrl = streams[selectedStation];
+
+ if (!streamUrl) {
   document.getElementById("status").textContent =
-   "Untuk sementara, radio ini belum dihubungkan.";
+   "Alamat siaran radio ini belum tersedia.";
   return;
  }
 
- audio.src = "https://stream.rcast.net/230559";
+ if (audio.src !== streamUrl) {
+  audio.src = streamUrl;
+ }
+
  audio.play()
   .then(() => {
    document.getElementById("status").textContent =
-    "Radio Tarbiyah Sunnah sedang diputar.";
+    selectedStation + " sedang diputar.";
   })
   .catch(() => {
    document.getElementById("status").textContent =
