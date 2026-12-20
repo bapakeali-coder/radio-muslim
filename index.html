@@ -181,8 +181,23 @@ function playRadio() {
    "Silakan pilih stasiun radio terlebih dahulu.";
   return;
  }
- document.getElementById("status").textContent =
-  "Siaran belum tersedia. Alamat streaming perlu ditambahkan dahulu.";
+
+ if (selectedStation !== "Radio Tarbiyah Sunnah") {
+  document.getElementById("status").textContent =
+   "Untuk sementara, radio ini belum dihubungkan.";
+  return;
+ }
+
+ audio.src = "https://stream.rcast.net/230559";
+ audio.play()
+  .then(() => {
+   document.getElementById("status").textContent =
+    "Radio Tarbiyah Sunnah sedang diputar.";
+  })
+  .catch(() => {
+   document.getElementById("status").textContent =
+    "Siaran gagal diputar. Silakan coba lagi.";
+  });
 }
 
 function stopRadio() {
