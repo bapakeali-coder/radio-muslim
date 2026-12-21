@@ -127,6 +127,24 @@ footer{
   background: #dc2626;
   color: white;
 }
+ volume-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 15px auto;
+  padding: 10px;
+}
+
+.volume-control input {
+  width: 150px;
+  cursor: pointer;
+}
+
+.volume-control span {
+  font-weight: bold;
+  color: #16a34a;
+}
 </style>
 </head>
 <body>
@@ -166,6 +184,19 @@ footer{
  <button class="stop" onclick="stopRadio()">■ BERHENTI</button>
 </div>
   <audio id="audio"></audio>
+  <div class="volume-control">
+ <label for="volume">🔊 Volume: </label>
+ <input
+  type="range"
+  id="volume"
+  min="0"
+  max="1"
+  step="0.01"
+  value="0.7"
+  oninput="changeVolume(this.value)"
+ >
+ <span id="volumeValue">70%</span>
+</div>
   <label>Volume:
    <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8">
   </label>
@@ -267,7 +298,12 @@ function resetButtonColors() {
   button.classList.remove("active");
  });
 }
+function changeVolume(value) {
+ audio.volume = value;
 
+ document.getElementById("volumeValue").textContent =
+  Math.round(value * 100) + "%";
+}
 function playRadio() {
  if (!selectedStation) {
   document.getElementById("status").textContent =
