@@ -108,6 +108,25 @@ footer{
   color: white;
   border-color: #16a34a;
 }
+ .controls button.active {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.controls button.play.active {
+  background: #16a34a;
+  color: white;
+}
+
+.controls button.pause.active {
+  background: #eab308;
+  color: black;
+}
+
+.controls button.stop.active {
+  background: #dc2626;
+  color: white;
+}
 </style>
 </head>
 <body>
@@ -143,7 +162,7 @@ footer{
   <div id="status">Pilih stasiun radio untuk memulai.</div>
   <div class="controls">
  <button class="play" onclick="playRadio()">▶ PUTAR</button>
- <button onclick="pauseRadio()">⏸ PAUSE</button>
+ <button class="pause" onclick="pauseRadio()">⏸ PAUSE</button>
  <button class="stop" onclick="stopRadio()">■ BERHENTI</button>
 </div>
   <label>Volume:
@@ -235,6 +254,12 @@ function selectRadio(name) {
  });
 }
 
+function resetButtonColors() {
+ document.querySelectorAll(".controls button").forEach(button => {
+  button.classList.remove("active");
+ });
+}
+
 function playRadio() {
  if (!selectedStation) {
   document.getElementById("status").textContent =
@@ -263,6 +288,9 @@ function playRadio() {
 
  audio.play()
   .then(() => {
+   resetButtonColors();
+   document.querySelector(".play").classList.add("active");
+
    document.getElementById("status").textContent =
     selectedStation + " sedang diputar.";
 
@@ -273,18 +301,25 @@ function playRadio() {
     "Siaran gagal diputar. Silakan coba lagi.";
   });
 }
- 
+
 function pauseRadio() {
  audio.pause();
+ resetButtonColors();
+ document.querySelector(".pause").classList.add("active");
+
  document.getElementById("equalizer").classList.remove("active");
  document.getElementById("status").textContent =
   "Siaran dijeda. Tekan PUTAR untuk melanjutkan.";
 }
- 
+
 function stopRadio() {
  audio.pause();
- document.getElementById("equalizer").classList.remove("active");
  audio.src = "";
+
+ resetButtonColors();
+ document.querySelector(".stop").classList.add("active");
+
+ document.getElementById("equalizer").classList.remove("active");
  document.getElementById("status").textContent = "Pemutar dihentikan.";
 }
 
