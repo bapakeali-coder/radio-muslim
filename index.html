@@ -239,6 +239,14 @@ function makeCards(list, elementId) {
 
 function selectRadio(name) {
  selectedStation = name;
+
+ audio.pause();
+ audio.src = "";
+
+ resetButtonColors();
+
+ document.getElementById("equalizer").classList.remove("active");
+
  document.getElementById("stationName").textContent = name;
  document.getElementById("status").textContent =
   "Siap memutar " + name + ".";
@@ -253,7 +261,6 @@ function selectRadio(name) {
   }
  });
 }
-
 function resetButtonColors() {
  document.querySelectorAll(".controls button").forEach(button => {
   button.classList.remove("active");
