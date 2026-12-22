@@ -182,6 +182,7 @@ footer{
  <button class="play" onclick="playRadio()">▶ PUTAR</button>
  <button class="pause" onclick="pauseRadio()">⏸ PAUSE</button>
  <button class="stop" onclick="stopRadio()">■ BERHENTI</button>
+ <button onclick="toggleMute()">🔇 MUTE</button>
 </div>
   <audio id="audio"></audio>
   <div class="volume-control">
@@ -299,6 +300,12 @@ function resetButtonColors() {
  });
 }
 function changeVolume(value) {
+ function toggleMute() {
+ audio.muted = !audio.muted;
+
+ document.querySelector(".controls button:last-child").textContent =
+  audio.muted ? "🔊 UNMUTE" : "🔇 MUTE";
+}
  audio.volume = value;
 
  document.getElementById("volumeValue").textContent =
