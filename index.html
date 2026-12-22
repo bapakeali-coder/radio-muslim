@@ -303,7 +303,11 @@ function changeVolume(value) {
  function toggleMute() {
  audio.muted = !audio.muted;
 
- document.querySelector(".controls button:last-child").textContent =
+ const muteButton = document.querySelector(
+  'button[onclick="toggleMute()"]'
+ );
+
+ muteButton.textContent =
   audio.muted ? "🔊 UNMUTE" : "🔇 MUTE";
 }
  audio.volume = value;
