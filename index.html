@@ -368,6 +368,17 @@ function pauseRadio() {
 }
 
 function stopRadio() {
+ function toggleMute() {
+ audio.muted = !audio.muted;
+
+ if (audio.muted) {
+  document.getElementById("status").textContent =
+   "Suara dimatikan (MUTE).";
+ } else {
+  document.getElementById("status").textContent =
+   "Suara diaktifkan kembali.";
+ }
+}
  audio.pause();
  audio.src = "";
 
